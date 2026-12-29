@@ -1,0 +1,13 @@
+version=1
+title=Vehicle Repair Overhaul ++
+description=Repaint vehicles into their alternate scripted skins, deep-clean rust and grime, and reveal and restore hidden Engine Quality - all with vanilla items and native vehicle stats.
+description=
+description=REPAINT VEHICLE: right-click a multi-skin vehicle to open a live preview window. Browse skins with the on-vehicle preview, then apply one full bucket of any paint (no paintbrush needed; the empty bucket remains). Closing or cancelling restores the original skin.
+description=
+description=DEEP CLEAN & DERUST: right-click a rusted or bloody vehicle to scrub away all rust, grime and blood in one timed action. Requires 1.0 unit of water and a cleaning tool such as a sponge, cloth, towel or brush (the tool is kept).
+description=
+description=HIDDEN ENGINE QUALITY: Mechanics 9 reveals the vehicle's hidden 0-100 Engine Quality in the Mechanics window. Mechanics 10 unlocks Restore Engine Quality on the Engine part, using a wrench and Spare Engine Parts (one part restores +1 quality, only needed parts are consumed, loudness and power are preserved).
+description=
+description=Works in singleplayer and multiplayer (server-authoritative; install on both client and server). No new items, perks or recipes, and no custom saved data. Build 42.23+.
+tags=Build 42;Vehicles;QoL;Multiplayer
+visibility=unlisted

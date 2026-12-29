@@ -1,0 +1,18 @@
+{
+    "Tooltip_VRO_RepaintDesc": "Preview alternate skins directly on the vehicle, then apply one full bucket of any paint.",
+    "Tooltip_VRO_RepaintNeedPaintFmt": "Full paint bucket (any color): %1",
+    "Tooltip_VRO_CleanDesc": "Scrubs away all rust, grime and blood from the vehicle.",
+    "Tooltip_VRO_CleanWaterFmt": "Water: %1 / %2",
+    "Tooltip_VRO_CleanNeedToolFmt": "Cleaning tool (sponge, cloth, towel or brush): %1/1",
+
+    "Tooltip_VRO_EngineCurrent": "Engine Quality: %1 / 100",
+    "Tooltip_VRO_EngineMechanics": "Mechanics: %1 / %2",
+    "Tooltip_VRO_EngineWrenchReq": "%1: %2/1",
+    "Tooltip_VRO_EnginePartsReq": "%1: %2/%3",
+    "Tooltip_VRO_EnginePerPart": "Each part restores +%1 Engine Quality.",
+    "Tooltip_VRO_EngineWillRestore": "Uses %1 part(s) to restore +%2 quality (to %3).",
+    "Tooltip_VRO_EngineAtMax": "Engine quality is already at 100.",
+    "Tooltip_VRO_EngineNoEngine": "No engine is installed.",
+    "Tooltip_VRO_EngineRequiresSkill": "Requires Mechanics %1 to restore Engine Quality.",
+    "Tooltip_VRO_EngineNoParts": "You need Spare Engine Parts to restore Engine Quality."
+}

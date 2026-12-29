@@ -1,0 +1,27 @@
+{
+    "IGUI_VRO_EngineQualityKnown": "Engine Quality: %1 / 100",
+    "IGUI_VRO_EngineQualityUnknown": "Engine Quality: ??? (Mechanics %1 required)",
+    "IGUI_VRO_EngineQualityLockedHint": "Restoration requires Mechanics %1",
+
+    "IGUI_VRO_StaleVehicle": "That vehicle is no longer available.",
+    "IGUI_VRO_TooFar": "You are too far from the vehicle.",
+    "IGUI_VRO_Wreck": "Wrecked vehicles cannot be serviced.",
+
+    "IGUI_VRO_NeedPaint": "You need one full bucket of paint (any color).",
+    "IGUI_VRO_RepaintUnavailable": "This vehicle cannot be repainted right now.",
+    "IGUI_VRO_RepaintSameSkin": "That skin is already applied.",
+    "IGUI_VRO_RepaintSuccess": "Vehicle repainted.",
+    "IGUI_VRO_RepaintFailed": "Could not repaint the vehicle.",
+
+    "IGUI_VRO_CleanNothing": "This vehicle is already clean.",
+    "IGUI_VRO_CleanNeedTool": "You need a cleaning tool (sponge, cloth, towel or brush).",
+    "IGUI_VRO_CleanNeedWater": "You need enough water to clean the vehicle.",
+    "IGUI_VRO_CleanSuccess": "Vehicle cleaned and derusted.",
+
+    "IGUI_VRO_QualityNoEngine": "No engine is installed.",
+    "IGUI_VRO_QualityNeedSkill": "You need Mechanics %1 to restore engine quality.",
+    "IGUI_VRO_QualityNeedWrench": "You need a wrench to restore engine quality.",
+    "IGUI_VRO_QualityAtMax": "Engine quality is already at 100.",
+    "IGUI_VRO_QualityNoParts": "You need Spare Engine Parts to restore engine quality.",
+    "IGUI_VRO_QualityRestored": "Engine quality restored to %1."
+}

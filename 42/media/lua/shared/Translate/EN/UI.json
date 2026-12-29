@@ -1,0 +1,12 @@
+{
+    "UI_VRO_RepaintTitle": "Repaint Vehicle",
+    "UI_VRO_LivePreview": "Live preview on vehicle. Use < and > to browse.",
+    "UI_VRO_Prev": "<",
+    "UI_VRO_Next": ">",
+    "UI_VRO_SkinCounter": "Skin %1 of %2",
+    "UI_VRO_ApplyPaint": "Apply Paint",
+    "UI_VRO_Applying": "Applying...",
+    "UI_VRO_Cancel": "Cancel",
+    "UI_VRO_PaintAvailable": "Paint: full bucket available",
+    "UI_VRO_PaintMissing": "Paint: need one full bucket (any color)"
+}

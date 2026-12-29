@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071a22"/>
+      <stop offset="0.55" stop-color="#0a2428"/>
+      <stop offset="1" stop-color="#07151c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="45%">
+      <stop offset="0" stop-color="#2ee6a6" stop-opacity="0.28"/>
+      <stop offset="0.65" stop-color="#2ee6a6" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#2ee6a6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="car" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9bffb6"/>
+      <stop offset="0.5" stop-color="#42e2a4"/>
+      <stop offset="1" stop-color="#16a98f"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a7482"/>
+      <stop offset="1" stop-color="#0b2731"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe08a"/>
+      <stop offset="1" stop-color="#ffb938"/>
+    </linearGradient>
+    <pattern id="stripes" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <rect width="30" height="30" fill="none"/>
+      <line x1="0" y1="0" x2="0" y2="30" stroke="#63e9d0" stroke-opacity="0.06" stroke-width="12"/>
+    </pattern>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="32" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="32" fill="url(#stripes)"/>
+  <rect width="512" height="512" rx="32" fill="url(#glow)"/>
+  <rect x="18" y="18" width="476" height="476" rx="30" fill="none" stroke="#2ee6a6" stroke-width="5"/>
+  <rect x="27" y="27" width="458" height="458" rx="23" fill="none" stroke="#2ee6a6" stroke-opacity="0.25" stroke-width="1.5"/>
+
+  <text x="256" y="79" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="44" letter-spacing="1" fill="#f3fff9">VEHICLE REPAIR</text>
+  <text x="256" y="133" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="53" letter-spacing="0.5" fill="url(#gold)">OVERHAUL ++</text>
+  <text x="256" y="163" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="15" letter-spacing="2.6" fill="#8ee9c8">PROJECT ZOMBOID  ·  BUILD 42</text>
+
+  <!-- Ground shadow -->
+  <ellipse cx="256" cy="320" rx="172" ry="17" fill="#000000" opacity="0.45" filter="url(#soft)"/>
+
+  <!-- Car body -->
+  <path d="M 78 291
+           C 80 273, 96 263, 125 259
+           L 163 223
+           C 175 212, 191 207, 216 207
+           L 286 207
+           C 317 207, 343 224, 369 250
+           L 416 258
+           C 439 262, 452 274, 450 291
+           L 445 309
+           C 443 318, 432 322, 416 322
+           L 108 322
+           C 90 322, 76 311, 78 291 Z"
+        fill="url(#car)" stroke="#b6ffd0" stroke-width="2.5" stroke-opacity="0.65"/>
+
+  <!-- Roof highlight -->
+  <path d="M 180 224 C 196 214, 216 211, 244 211 L 286 211" fill="none" stroke="#e2ffec" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- Windows -->
+  <path d="M 181 253 L 203 226 C 209 219, 217 216, 231 216 L 259 216 L 259 253 Z" fill="url(#glass)" stroke="#9fffd0" stroke-width="1.5" stroke-opacity="0.45"/>
+  <path d="M 269 216 L 286 216 C 307 216, 326 226, 345 244 L 357 253 L 269 253 Z" fill="url(#glass)" stroke="#9fffd0" stroke-width="1.5" stroke-opacity="0.45"/>
+  <line x1="264" y1="216" x2="264" y2="255" stroke="#8fffc4" stroke-width="3" opacity="0.5"/>
+
+  <!-- Body crease and door hints -->
+  <path d="M 104 275 C 164 265, 261 264, 420 273" fill="none" stroke="#e0ffec" stroke-width="2.5" stroke-linecap="round" opacity="0.35"/>
+  <path d="M 262 257 L 260 305" fill="none" stroke="#0c6f67" stroke-width="2" opacity="0.5"/>
+  <rect x="276" y="266" width="24" height="6" rx="3" fill="#0b5754" opacity="0.65"/>
+  <rect x="146" y="267" width="22" height="6" rx="3" fill="#0b5754" opacity="0.55"/>
+
+  <!-- Headlight / taillight -->
+  <path d="M 428 270 L 444 275 C 447 276, 447 282, 444 283 L 428 283 Z" fill="#fff3b0"/>
+  <path d="M 80 278 L 95 274 L 95 286 L 81 289 Z" fill="#ff6b6b"/>
+
+  <!-- Wheels -->
+  <g>
+    <circle cx="150" cy="311" r="35" fill="#0a1318" stroke="#9cb3bd" stroke-width="5"/>
+    <circle cx="150" cy="311" r="20" fill="#122830" stroke="#42e2a4" stroke-width="3"/>
+    <circle cx="150" cy="311" r="7" fill="#d7ffee"/>
+    <path d="M 150 291 L 150 331 M 130 311 L 170 311 M 136 297 L 164 325 M 164 297 L 136 325" stroke="#42e2a4" stroke-width="3" opacity="0.75"/>
+  </g>
+  <g>
+    <circle cx="386" cy="311" r="35" fill="#0a1318" stroke="#9cb3bd" stroke-width="5"/>
+    <circle cx="386" cy="311" r="20" fill="#122830" stroke="#42e2a4" stroke-width="3"/>
+    <circle cx="386" cy="311" r="7" fill="#d7ffee"/>
+    <path d="M 386 291 L 386 331 M 366 311 L 406 311 M 372 297 L 400 325 M 400 297 L 372 325" stroke="#42e2a4" stroke-width="3" opacity="0.75"/>
+  </g>
+
+  <!-- Sparkles / clean glints -->
+  <g fill="#fff3b0">
+    <path d="M 121 199 l 4 11 l 11 4 l -11 4 l -4 11 l -4 -11 l -11 -4 l 11 -4 z" opacity="0.95"/>
+    <path d="M 407 205 l 3 8 l 8 3 l -8 3 l -3 8 l -3 -8 l -8 -3 l 8 -3 z" opacity="0.8"/>
+    <path d="M 89 231 l 2 6 l 6 2 l -6 2 l -2 6 l -2 -6 l -6 -2 l 6 -2 z" opacity="0.65"/>
+  </g>
+
+  <!-- Feature pills -->
+  <g font-family="DejaVu Sans" text-anchor="middle">
+    <rect x="35" y="366" width="138" height="62" rx="15" fill="#0c2b2d" stroke="#7dff9e" stroke-opacity="0.75" stroke-width="2"/>
+    <text x="104" y="387" font-size="16" font-weight="bold" fill="#eafff1">REPAINT</text>
+    <text x="104" y="401" font-size="8.5" font-weight="bold" letter-spacing="0.3" fill="#8ee9c8">LIVE SKIN PREVIEW</text>
+    <text x="104" y="414" font-size="8.5" font-weight="bold" letter-spacing="0.3" fill="#8ee9c8">1 FULL PAINT BUCKET</text>
+
+    <rect x="187" y="366" width="138" height="62" rx="15" fill="#0c2b2d" stroke="#36d7ff" stroke-opacity="0.75" stroke-width="2"/>
+    <text x="256" y="387" font-size="16" font-weight="bold" fill="#eafff1">DEEP CLEAN</text>
+    <text x="256" y="401" font-size="8.5" font-weight="bold" letter-spacing="0.3" fill="#83e0f7">RUST · GRIME · BLOOD</text>
+    <text x="256" y="414" font-size="8.5" font-weight="bold" letter-spacing="0.3" fill="#83e0f7">WATER + CLEANING TOOL</text>
+
+    <rect x="339" y="366" width="138" height="62" rx="15" fill="#0c2b2d" stroke="#ffd166" stroke-opacity="0.8" stroke-width="2"/>
+    <text x="408" y="387" font-size="14.5" font-weight="bold" fill="#fff7dc">ENGINE QUALITY</text>
+    <text x="408" y="401" font-size="8.5" font-weight="bold" letter-spacing="0.3" fill="#ffdc87">SEE AT MECHANICS 9</text>
+    <text x="408" y="414" font-size="8.5" font-weight="bold" letter-spacing="0.3" fill="#ffdc87">RESTORE AT MECH 10</text>
+  </g>
+
+  <text x="256" y="464" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="12.5" letter-spacing="1.5" fill="#a6f5dc">VANILLA ITEMS ONLY  ·  SINGLEPLAYER &amp; MULTIPLAYER</text>
+</svg>
