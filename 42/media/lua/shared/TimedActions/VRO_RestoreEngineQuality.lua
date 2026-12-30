@@ -10,8 +10,15 @@ function VRO_RestoreEngineQuality:isValid()
     if self.vehicle:getId() ~= self.vehicleId then return false end
     if self.part:getVehicle() ~= self.vehicle then return false end
     if not VRO.IsPlayerNearVehicle(self.character, self.vehicle) then return false end
+    local now = VRO.NowMs()
+    if now > 0 and self.validUntil and now < self.validUntil then
+        return self.validResult
+    end
     local plan = VRO.GetEngineRestorePlan(self.character, self.vehicle)
-    return plan.canRestore
+    local valid = plan.canRestore
+    self.validResult = valid
+    self.validUntil = now > 0 and (now + 200) or nil
+    return valid
 end
 
 function VRO_RestoreEngineQuality:waitToStart()

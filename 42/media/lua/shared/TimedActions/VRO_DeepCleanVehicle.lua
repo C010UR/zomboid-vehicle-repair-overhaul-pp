@@ -8,9 +8,16 @@ VRO_DeepCleanVehicle = ISBaseTimedAction:derive("VRO_DeepCleanVehicle")
 function VRO_DeepCleanVehicle:isValid()
     if not self.vehicle or self.vehicle:getId() ~= self.vehicleId then return false end
     if not VRO.IsPlayerNearVehicle(self.character, self.vehicle) then return false end
-    if not VRO.HasRustOrBlood(self.vehicle) then return false end
-    if not VRO.HasCleaningTool(self.character) then return false end
-    return VRO.HasWater(self.character)
+    local now = VRO.NowMs()
+    if now > 0 and self.validUntil and now < self.validUntil then
+        return self.validResult
+    end
+    local valid = VRO.HasRustOrBlood(self.vehicle)
+        and VRO.HasCleaningTool(self.character)
+        and VRO.HasWater(self.character)
+    self.validResult = valid
+    self.validUntil = now > 0 and (now + 200) or nil
+    return valid
 end
 
 function VRO_DeepCleanVehicle:waitToStart()

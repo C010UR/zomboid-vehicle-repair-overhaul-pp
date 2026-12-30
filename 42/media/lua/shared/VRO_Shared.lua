@@ -12,6 +12,19 @@ VRO.BLOOD_AREAS = {
     { id = "Right", area = "SeatFrontRight" },
 }
 
+local function visitInventory(player, visitor)
+    if not player or not visitor then return end
+    local list = ArrayList.new()
+    player:getInventory():getAllEvalRecurse(function(item)
+        visitor(item)
+        return false
+    end, list)
+end
+
+function VRO.NowMs()
+    return getTimestampMs and getTimestampMs() or 0
+end
+
 -- Returns a fresh ArrayList of carried items (main inventory and bags) matching predicate.
 function VRO.GetInventoryItems(player, predicate)
     local list = ArrayList.new()
@@ -60,29 +73,31 @@ end
 -- Prefers a bucket that is not currently held; still returns a held bucket as fallback.
 function VRO.FindFullPaintBucket(player)
     if not player then return nil end
-    local list = VRO.GetInventoryItems(player, function(item)
-        return VRO.IsFullPaintBucket(item)
-    end)
-    local fallback = nil
     local primary = player:getPrimaryHandItem()
     local secondary = player:getSecondaryHandItem()
-    for i = 0, list:size() - 1 do
-        local item = list:get(i)
+    local fallback = nil
+    local found = nil
+    visitInventory(player, function(item)
+        if found then return end
+        if not VRO.IsFullPaintBucket(item) then return end
         if item ~= primary and item ~= secondary then
-            return item
+            found = item
+        elseif not fallback then
+            fallback = item
         end
-        fallback = fallback or item
-    end
-    return fallback
+    end)
+    return found or fallback
 end
 
 function VRO.GetCleaningTool(player)
     if not player then return nil end
-    local list = VRO.GetInventoryItems(player, function(item)
-        return item:hasTag(ItemTag.CLEAN_STAINS) and not item:isBroken()
+    local tool = nil
+    visitInventory(player, function(item)
+        if not tool and item:hasTag(ItemTag.CLEAN_STAINS) and not item:isBroken() then
+            tool = item
+        end
     end)
-    if list:size() > 0 then return list:get(0) end
-    return nil
+    return tool
 end
 
 function VRO.HasCleaningTool(player)
@@ -92,16 +107,31 @@ end
 function VRO.GetWaterAmount(player)
     if not player then return 0 end
     local total = 0
-    local list = VRO.GetInventoryItems(player, function(item)
+    visitInventory(player, function(item)
         local fc = item:getFluidContainer()
-        if not fc or fc:getAmount() <= 0 then return false end
-        return fc:contains(Fluid.Water) or fc:contains(Fluid.TaintedWater)
+        if fc and fc:getAmount() > 0
+                and (fc:contains(Fluid.Water) or fc:contains(Fluid.TaintedWater)) then
+            total = total + fc:getAmount()
+        end
     end)
-    for i = 0, list:size() - 1 do
-        local fc = list:get(i):getFluidContainer()
-        if fc then total = total + fc:getAmount() end
-    end
     return total
+end
+
+-- Single inventory pass for menus, tooltips and timed-action validation.
+function VRO.GetCleanResources(player)
+    if not player then return nil, 0 end
+    local tool, water = nil, 0
+    visitInventory(player, function(item)
+        if not tool and item:hasTag(ItemTag.CLEAN_STAINS) and not item:isBroken() then
+            tool = item
+        end
+        local fc = item:getFluidContainer()
+        if fc and fc:getAmount() > 0
+                and (fc:contains(Fluid.Water) or fc:contains(Fluid.TaintedWater)) then
+            water = water + fc:getAmount()
+        end
+    end)
+    return tool, water
 end
 
 function VRO.HasWater(player)
@@ -110,19 +140,14 @@ end
 
 function VRO.FindWrench(player)
     if not player then return nil end
-    local list = VRO.GetInventoryItems(player, function(item)
-        return item:hasTag(ItemTag.WRENCH) and not item:isBroken() and item:getCondition() > 0
+    local wrench = nil
+    visitInventory(player, function(item)
+        if not wrench and item:hasTag(ItemTag.WRENCH) and not item:isBroken()
+                and item:getCondition() > 0 then
+            wrench = item
+        end
     end)
-    if list:size() > 0 then return list:get(0) end
-    return nil
-end
-
-function VRO.CountEngineParts(player)
-    if not player then return 0 end
-    local list = VRO.GetInventoryItems(player, function(item)
-        return item:getType() == "EngineParts"
-    end)
-    return list:size()
+    return wrench
 end
 
 function VRO.HasRustOrBlood(vehicle)
@@ -185,8 +210,20 @@ function VRO.GetEngineRestorePlan(player, vehicle)
     plan.quality = quality
     plan.gap = 100 - quality
 
-    plan.hasWrench = VRO.FindWrench(player) ~= nil
-    plan.availableParts = VRO.CountEngineParts(player)
+    -- One inventory pass counts Spare Engine Parts and looks for a usable wrench.
+    local hasWrench, availableParts = false, 0
+    if player then
+        visitInventory(player, function(item)
+            if item:getType() == "EngineParts" then
+                availableParts = availableParts + 1
+            elseif not hasWrench and item:hasTag(ItemTag.WRENCH)
+                    and not item:isBroken() and item:getCondition() > 0 then
+                hasWrench = true
+            end
+        end)
+    end
+    plan.hasWrench = hasWrench
+    plan.availableParts = availableParts
 
     local perPart = math.max(1, math.floor(tonumber(VRO_Config.qualityPerPart) or 1))
     if plan.gap > 0 then

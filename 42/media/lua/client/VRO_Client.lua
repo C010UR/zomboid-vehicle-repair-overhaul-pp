@@ -56,7 +56,7 @@ end)
 -- Vehicle context menu: repaint and deep clean
 -- ---------------------------------------------------------------------------
 
-local function buildRepaintTooltip(playerObj, vehicle)
+local function buildRepaintTooltip(vehicle, hasPaint)
     local desc = getText("Tooltip_VRO_RepaintDesc")
     if VRO.IsWreck(vehicle) then
         return desc .. " <LINE> <LINE> " .. RED .. getText("IGUI_VRO_Wreck")
@@ -64,15 +64,13 @@ local function buildRepaintTooltip(playerObj, vehicle)
     if not VRO.CanRepaintVehicle(vehicle) then
         return desc .. " <LINE> <LINE> " .. RED .. getText("IGUI_VRO_RepaintUnavailable")
     end
-    local hasPaint = VRO.FindFullPaintBucket(playerObj) ~= nil
     local color = hasPaint and GREEN or RED
     return desc .. " <LINE> <LINE> " .. color
         .. getText("Tooltip_VRO_RepaintNeedPaintFmt", hasPaint and "1/1" or "0/1")
 end
 
-local function buildCleanTooltip(playerObj)
-    local hasTool = VRO.HasCleaningTool(playerObj)
-    local water = VRO.GetWaterAmount(playerObj)
+local function buildCleanTooltip(tool, water)
+    local hasTool = tool ~= nil
     local hasWater = water + 0.0001 >= VRO_Config.waterUnits
     return getText("Tooltip_VRO_CleanDesc") .. " <LINE> <LINE> "
         .. (hasWater and GREEN or RED)
@@ -105,11 +103,12 @@ function VRO.onDeepCleanMenu(playerObj, vehicle)
         VRO.Notify(playerObj, getText("IGUI_VRO_CleanNothing"), false)
         return
     end
-    if not VRO.HasCleaningTool(playerObj) then
+    local tool, water = VRO.GetCleanResources(playerObj)
+    if not tool then
         VRO.Notify(playerObj, getText("IGUI_VRO_CleanNeedTool"), true)
         return
     end
-    if not VRO.HasWater(playerObj) then
+    if water + 0.0001 < VRO_Config.waterUnits then
         VRO.Notify(playerObj, getText("IGUI_VRO_CleanNeedWater"), true)
         return
     end
@@ -134,9 +133,10 @@ local function addVehicleMenuOptions(playerIndex, context, vehicle)
 
     -- Repaint is only listed for scripts that actually define alternate skins.
     if VRO.HasAlternateSkins(vehicle) then
+        local hasPaint = VRO.FindFullPaintBucket(playerObj) ~= nil
         local canOpen = (not VRO.IsWreck(vehicle))
             and VRO.CanRepaintVehicle(vehicle)
-            and VRO.FindFullPaintBucket(playerObj) ~= nil
+            and hasPaint
         local option
         if canOpen then
             option = context:addOption(getText("ContextMenu_VRO_Repaint"), playerObj, VRO.onRepaintMenu, vehicle)
@@ -144,11 +144,12 @@ local function addVehicleMenuOptions(playerIndex, context, vehicle)
             option = context:addOption(getText("ContextMenu_VRO_Repaint"), nil, nil)
             option.notAvailable = true
         end
-        attachTooltip(option, getText("ContextMenu_VRO_Repaint"), buildRepaintTooltip(playerObj, vehicle))
+        attachTooltip(option, getText("ContextMenu_VRO_Repaint"), buildRepaintTooltip(vehicle, hasPaint))
     end
 
     if (not VRO.IsWreck(vehicle)) and VRO.HasRustOrBlood(vehicle) then
-        local canClean = VRO.HasCleaningTool(playerObj) and VRO.HasWater(playerObj)
+        local tool, water = VRO.GetCleanResources(playerObj)
+        local canClean = tool ~= nil and water + 0.0001 >= VRO_Config.waterUnits
         local option
         if canClean then
             option = context:addOption(getText("ContextMenu_VRO_DeepClean"), playerObj, VRO.onDeepCleanMenu, vehicle)
@@ -156,7 +157,7 @@ local function addVehicleMenuOptions(playerIndex, context, vehicle)
             option = context:addOption(getText("ContextMenu_VRO_DeepClean"), nil, nil)
             option.notAvailable = true
         end
-        attachTooltip(option, getText("ContextMenu_VRO_DeepClean"), buildCleanTooltip(playerObj))
+        attachTooltip(option, getText("ContextMenu_VRO_DeepClean"), buildCleanTooltip(tool, water))
     end
 end
 
@@ -261,9 +262,10 @@ local function addEngineQualityMenu(mechUI, part)
     local vehicle = part:getVehicle() or mechUI.vehicle
     if not playerObj or not vehicle then return end
 
-    local plan = VRO.GetEngineRestorePlan(playerObj, vehicle)
     -- Below the reveal level the action and its tooltip would leak the hidden value.
-    if plan.level < VRO_Config.qualityRevealLevel then return end
+    local level = VRO.GetMechanicsLevel(playerObj)
+    if level < VRO_Config.qualityRevealLevel then return end
+    local plan = VRO.GetEngineRestorePlan(playerObj, vehicle)
 
     local label = getText("ContextMenu_VRO_RestoreEngineQuality")
     local option
@@ -283,39 +285,59 @@ end
 -- Engine Quality line is replaced with a Mechanics 9 gate and 10-restoration hint.
 -- ---------------------------------------------------------------------------
 
+local vanillaRenderPartDetail = nil
+
+-- Vanilla's detail view is replaced only for the Engine part; every other
+-- part uses the game's own renderer so other mods and vanilla updates apply
+-- unchanged.
 function VRO.RenderPartDetail(self, part)
+    if not part or part:getId() ~= "Engine" then
+        if type(vanillaRenderPartDetail) == "function" then
+            return vanillaRenderPartDetail(self, part)
+        end
+        return
+    end
+
+    local core = getCore()
+    local bad = core:getBadHighlitedColor()
+    local good = core:getGoodHighlitedColor()
+    local br, bg, bb = bad:getR(), bad:getG(), bad:getB()
+    local gr, gg, gb = good:getR(), good:getG(), good:getB()
     local y = self.rectY + FONT_HGT_MEDIUM + 5
-    if getCore():getDebug() or getSandboxOptions():isUnstableScriptNameSpam() then
+    if core:getDebug() or getSandboxOptions():isUnstableScriptNameSpam() then
         y = y + FONT_HGT_SMALL
     end
     local x = self.xCarTexOffset + (self.width - 10 - self.xCarTexOffset) / 2
     local lineHgt = FONT_HGT_SMALL
     local inventoryItem = part:getInventoryItem()
-    if inventoryItem and part:getTable("install") then
+    local hasInstallTable = part:getTable("install") ~= nil
+    if inventoryItem and hasInstallTable then
         self:drawText(getText("IGUI_Item") .. ": " .. inventoryItem:getDisplayName(), x, y, 1, 1, 1, 1)
         y = y + lineHgt
-        self:drawText(getText("IGUI_char_Weight") .. ": " .. round(part:getInventoryItem():getWeight(), 0), x, y, 1, 1, 1, 1)
+        self:drawText(getText("IGUI_char_Weight") .. ": " .. round(inventoryItem:getWeight(), 0), x, y, 1, 1, 1, 1)
         y = y + lineHgt
         if instanceof(inventoryItem, "DrainableComboItem") then
-            if round(inventoryItem:getCurrentUsesFloat() * 100, 2) < 5 then
-                self:drawText(getText("IGUI_invpanel_Remaining") .. ": " .. round(inventoryItem:getCurrentUsesFloat() * 100, 2) .. "%", x, y, getCore():getBadHighlitedColor():getR(), getCore():getBadHighlitedColor():getG(), getCore():getBadHighlitedColor():getB(), 1)
+            local pct = round(inventoryItem:getCurrentUsesFloat() * 100, 2)
+            if pct < 5 then
+                self:drawText(getText("IGUI_invpanel_Remaining") .. ": " .. pct .. "%", x, y, br, bg, bb, 1)
             else
-                self:drawText(getText("IGUI_invpanel_Remaining") .. ": " .. round(inventoryItem:getCurrentUsesFloat() * 100, 2) .. "%", x, y, getCore():getGoodHighlitedColor():getR(), getCore():getGoodHighlitedColor():getG(), getCore():getGoodHighlitedColor():getB(), 1)
+                self:drawText(getText("IGUI_invpanel_Remaining") .. ": " .. pct .. "%", x, y, gr, gg, gb, 1)
             end
             y = y + lineHgt
         end
-    elseif part:getItemType() and part:getTable("install") then
-        self:drawText(getText("IGUI_Item") .. ": " .. getText("IGUI_Missing"), x, y, getCore():getBadHighlitedColor():getR(), getCore():getBadHighlitedColor():getG(), getCore():getBadHighlitedColor():getB(), 1)
+    elseif part:getItemType() and hasInstallTable then
+        self:drawText(getText("IGUI_Item") .. ": " .. getText("IGUI_Missing"), x, y, br, bg, bb, 1)
         y = y + lineHgt
     end
+
     local capacity = self:roundContainerContentAmount(part) .. " / " .. part:getContainerCapacity()
     if part:getItemContainer() then
         capacity = round(part:getItemContainer():getCapacityWeight(), 2) .. " / " .. part:getContainerCapacity(self.chr)
     end
-    if part:getItemType() and part:getInventoryItem() then
+    if part:getItemType() and inventoryItem then
         if part:getId() == "GasTank" and round(part:getContainerContentAmount(), 3) <= 0.1 then
             capacity = getText("Tooltip_outoffuel") .. " (0 / " .. part:getContainerCapacity() .. ")"
-            self:drawText(capacity, x, y, getCore():getBadHighlitedColor():getR(), getCore():getBadHighlitedColor():getG(), getCore():getBadHighlitedColor():getB(), 1)
+            self:drawText(capacity, x, y, br, bg, bb, 1)
             y = y + lineHgt
         elseif part:getContainerContentType() then
             local label = getTextOrNull("IGUI_Vehicle_ContainerCapacity_" .. part:getContainerContentType(), capacity)
@@ -323,9 +345,9 @@ function VRO.RenderPartDetail(self, part)
                 label = getText("IGUI_Vehicle_ContainerCapacity_Other", part:getContainerContentType(), capacity)
             end
             if round(part:getContainerContentAmount(), 2) < 5 then
-                self:drawText(label, x, y, getCore():getBadHighlitedColor():getR(), getCore():getBadHighlitedColor():getG(), getCore():getBadHighlitedColor():getB(), 1)
+                self:drawText(label, x, y, br, bg, bb, 1)
             else
-                self:drawText(label, x, y, getCore():getGoodHighlitedColor():getR(), getCore():getGoodHighlitedColor():getG(), getCore():getGoodHighlitedColor():getB(), 1)
+                self:drawText(label, x, y, gr, gg, gb, 1)
             end
             y = y + lineHgt
         elseif part:isContainer() then
@@ -336,11 +358,11 @@ function VRO.RenderPartDetail(self, part)
             end
             y = y + lineHgt
         end
-        if part:getInventoryItem():getBrakeForce() > 0 then
+        if inventoryItem:getBrakeForce() > 0 then
             self:drawText(getText("IGUI_TotalBreakingForce") .. ": " .. round(self.vehicle:getBrakingForce(), 1), x, y, 1, 1, 1, 1)
             y = y + lineHgt
         end
-        if part:getInventoryItem():getEngineLoudness() > 0 then
+        if inventoryItem:getEngineLoudness() > 0 then
             self:drawText(getText("Tooltip_Vehicle_EngineLoudnessMultiplier", round((1 + (100 - part:getEngineLoudness()) / 100), 2)), x, y, 1, 1, 1, 1)
             y = y + lineHgt
         end
@@ -348,32 +370,30 @@ function VRO.RenderPartDetail(self, part)
 
     local door = part:getDoor()
     if door then
-        local txt = getText("UI_Yes")
-        if not door:isOpen() then txt = getText("UI_No") end
-        self:drawText(getText("IGUI_Open") .. ": " .. txt, x, y, 1, 1, 1, 1)
+        local openText = door:isOpen() and getText("UI_Yes") or getText("UI_No")
+        self:drawText(getText("IGUI_Open") .. ": " .. openText, x, y, 1, 1, 1, 1)
         y = y + lineHgt
-        txt = getText("UI_Yes")
-        if not door:isLocked() then txt = getText("UI_No") end
-        self:drawText(getText("IGUI_XP_Locked") .. ": " .. txt, x, y, 1, 1, 1, 1)
+        local lockedText = door:isLocked() and getText("UI_Yes") or getText("UI_No")
+        self:drawText(getText("IGUI_XP_Locked") .. ": " .. lockedText, x, y, 1, 1, 1, 1)
         y = y + lineHgt
-        txt = getText("UI_Yes")
-        if not door:isLockBroken() then txt = getText("UI_No") end
-        self:drawText(getText("IGUI_LockBroken") .. ": " .. txt, x, y, 1, 1, 1, 1)
+        local brokenText = door:isLockBroken() and getText("UI_Yes") or getText("UI_No")
+        self:drawText(getText("IGUI_LockBroken") .. ": " .. brokenText, x, y, 1, 1, 1, 1)
         y = y + lineHgt
     end
     local window = part:getWindow()
     if window and window:isOpenable() then
-        local txt = getText("UI_Yes")
-        if not window:isOpen() then txt = getText("UI_No") end
-        self:drawText(getText("IGUI_Open") .. ": " .. txt, x, y, 1, 1, 1, 1)
+        local openText = window:isOpen() and getText("UI_Yes") or getText("UI_No")
+        self:drawText(getText("IGUI_Open") .. ": " .. openText, x, y, 1, 1, 1, 1)
         y = y + lineHgt
     end
-    if part:getModData().temperature then
-        self:drawText(getText("IGUI_Temperature") .. ": " .. round(part:getModData().temperature, 2), x, y, 1, 1, 1, 1)
+    local modData = part:getModData()
+    if modData and modData.temperature then
+        self:drawText(getText("IGUI_Temperature") .. ": " .. round(modData.temperature, 2), x, y, 1, 1, 1, 1)
         y = y + lineHgt
     end
-    if part:getId() == "Engine" then
-        local vehicle = part:getVehicle()
+
+    local vehicle = part:getVehicle() or self.vehicle
+    if vehicle then
         self:drawText(getText("IGUI_Vehicle_EngineLoudness") .. vehicle:getEngineLoudness(), x, y, 1, 1, 1, 1)
         y = y + lineHgt
         local level = self.chr and self.chr:getPerkLevel(Perks.Mechanics) or 0
@@ -389,17 +409,17 @@ function VRO.RenderPartDetail(self, part)
             y = y + lineHgt
         end
     end
-    if part:getWheelFriction() > 0 and part:getInventoryItem() then
+
+    if part:getWheelFriction() > 0 and inventoryItem then
         self:drawText(getText("IGUI_WheelFriction") .. ": " .. round(part:getWheelFriction(), 2), x, y, 1, 1, 1, 1)
         y = y + lineHgt
     end
-    if getCore():getDebug() and part:getInventoryItem() then
+    if core:getDebug() and inventoryItem and self.chr then
         local text = "true"
-        if self.chr:getMechanicsItem(part:getInventoryItem():getID() .. self.vehicle:getMechanicalID() .. "1") then
+        if self.chr:getMechanicsItem(inventoryItem:getID() .. self.vehicle:getMechanicalID() .. "1") then
             text = "false"
         end
         self:drawText("DBG: Gain XP: " .. text, x, y, 1, 1, 1, 0.5)
-        y = y + lineHgt
     end
 end
 
@@ -435,6 +455,7 @@ function VRO.InstallClientHooks()
         end
     end
 
+    vanillaRenderPartDetail = ISVehicleMechanics.renderPartDetail
     ISVehicleMechanics.renderPartDetail = VRO.RenderPartDetail
 end
 

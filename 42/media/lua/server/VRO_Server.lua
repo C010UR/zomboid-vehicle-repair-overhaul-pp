@@ -183,10 +183,6 @@ local function handleDeepClean(player, args)
         VRO.SendMessage(player, "IGUI_VRO_CleanNeedTool", true)
         return
     end
-    if not VRO.HasWater(player) then
-        VRO.SendMessage(player, "IGUI_VRO_CleanNeedWater", true)
-        return
-    end
     if not consumeWater(player, VRO_Config.waterUnits) then
         VRO.SendMessage(player, "IGUI_VRO_CleanNeedWater", true)
         return
