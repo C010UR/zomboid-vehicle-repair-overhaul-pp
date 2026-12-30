@@ -3,4 +3,4 @@ id=VehicleRepairOverhaulPP
 author=Mikhail Buinouski
 versionMin=42.23.0
 modversion=1.0.0
-description=Repaint vehicles into their alternate skins with a live on-vehicle preview (uses one full bucket of any paint), deep-clean rust, grime and blood, and reveal and restore hidden Engine Quality at high Mechanics with spare engine parts.
+description=Repaint vehicles with a live on-vehicle preview, deep-clean rust, blood and grime, and inspect and restore hidden Engine Quality at high Mechanics using vanilla items.
