@@ -1,121 +1,191 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#071a22"/>
-      <stop offset="0.55" stop-color="#0a2428"/>
-      <stop offset="1" stop-color="#07151c"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="50%" cy="42%" r="45%">
-      <stop offset="0" stop-color="#2ee6a6" stop-opacity="0.28"/>
-      <stop offset="0.65" stop-color="#2ee6a6" stop-opacity="0.05"/>
-      <stop offset="1" stop-color="#2ee6a6" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="car" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#9bffb6"/>
-      <stop offset="0.5" stop-color="#42e2a4"/>
-      <stop offset="1" stop-color="#16a98f"/>
-    </linearGradient>
-    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#2a7482"/>
-      <stop offset="1" stop-color="#0b2731"/>
-    </linearGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffe08a"/>
-      <stop offset="1" stop-color="#ffb938"/>
-    </linearGradient>
-    <pattern id="stripes" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
-      <rect width="30" height="30" fill="none"/>
-      <line x1="0" y1="0" x2="0" y2="30" stroke="#63e9d0" stroke-opacity="0.06" stroke-width="12"/>
-    </pattern>
-    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="5"/>
-    </filter>
-  </defs>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0a1519"/>
+    <stop offset="0.55" stop-color="#12272d"/>
+    <stop offset="1" stop-color="#081115"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="50%" cy="42%" r="55%">
+    <stop offset="0" stop-color="#f0a23c" stop-opacity="0.23"/>
+    <stop offset="0.55" stop-color="#f0a23c" stop-opacity="0.07"/>
+    <stop offset="1" stop-color="#f0a23c" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="vig" cx="50%" cy="50%" r="72%">
+    <stop offset="0.55" stop-color="#000" stop-opacity="0"/>
+    <stop offset="1" stop-color="#000" stop-opacity="0.38"/>
+  </radialGradient>
+  <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+    <path d="M22 0H0V22" fill="none" stroke="#f0a23c" stroke-opacity="0.055" stroke-width="1"/>
+  </pattern>
+  <pattern id="stripes" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+    <rect width="12" height="26" fill="#f0a23c" opacity="0.034"/>
+  </pattern>
+  <filter id="blur6" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="blur3" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+  <filter id="textshadow" x="-20%" y="-20%" width="140%" height="140%">
+    <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.5"/>
+  </filter>
+  <linearGradient id="car" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffd993"/>
+    <stop offset="0.48" stop-color="#ef9a3f"/>
+    <stop offset="1" stop-color="#b95326"/>
+  </linearGradient>
+  <linearGradient id="carShade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffbd63" stop-opacity="0.8"/>
+    <stop offset="1" stop-color="#7f2f1c" stop-opacity="0.35"/>
+  </linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#2f7a8d"/>
+    <stop offset="0.5" stop-color="#143d4e"/>
+    <stop offset="1" stop-color="#081a23"/>
+  </linearGradient>
+  <linearGradient id="amber" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffe4a3"/>
+    <stop offset="1" stop-color="#f1a13f"/>
+  </linearGradient>
+  <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#eef7f5"/>
+    <stop offset="0.5" stop-color="#9bb9bd"/>
+    <stop offset="1" stop-color="#536d74"/>
+  </linearGradient>
+</defs>
+<rect width="512" height="512" fill="#081010"/>
+<rect width="512" height="512" fill="url(#bg)"/>
+<rect width="512" height="512" fill="url(#grid)"/>
+<rect width="512" height="512" fill="url(#stripes)"/>
+<rect width="512" height="512" fill="url(#glow)"/>
+<rect width="512" height="512" fill="url(#vig)"/>
+<!-- frame -->
+<rect x="15" y="15" width="482" height="482" rx="30" fill="none" stroke="#f0a23c" stroke-width="3.5"/>
+<rect x="24" y="24" width="464" height="464" rx="23" fill="none" stroke="#f0a23c" stroke-opacity="0.28" stroke-width="1.3"/>
+<!-- corner ticks -->
+<path d="M42 38 H78 M38 42 V78" fill="none" stroke="#f0a23c" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>
+<path d="M470 38 H434 M474 42 V78" fill="none" stroke="#f0a23c" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>
+<path d="M42 474 H78 M38 470 V434" fill="none" stroke="#f0a23c" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>
+<path d="M470 474 H434 M474 470 V434" fill="none" stroke="#f0a23c" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>
+<!-- top label -->
+<text x="256" y="51" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="12.5" letter-spacing="2.7" fill="#f0a23c">PROJECT ZOMBOID  ·  BUILD 42.23+</text>
+<line x1="92" y1="65" x2="420" y2="65" stroke="#f0a23c" stroke-opacity="0.35" stroke-width="1.2"/>
 
-  <rect width="512" height="512" rx="32" fill="url(#bg)"/>
-  <rect width="512" height="512" rx="32" fill="url(#stripes)"/>
-  <rect width="512" height="512" rx="32" fill="url(#glow)"/>
-  <rect x="18" y="18" width="476" height="476" rx="30" fill="none" stroke="#2ee6a6" stroke-width="5"/>
-  <rect x="27" y="27" width="458" height="458" rx="23" fill="none" stroke="#2ee6a6" stroke-opacity="0.25" stroke-width="1.5"/>
+<g filter="url(#textshadow)">
+  <text x="256" y="91" text-anchor="middle" font-family="DejaVu Sans Condensed" font-weight="bold" font-size="43" letter-spacing="0.8" fill="#f4f1e6">VEHICLE REPAIR</text>
+  <text x="256" y="140" text-anchor="middle" font-family="DejaVu Sans Condensed" font-weight="bold" font-size="51" letter-spacing="0.9" fill="url(#amber)">OVERHAUL ++</text>
+</g>
+<line x1="124" y1="156" x2="388" y2="156" stroke="#f0a23c" stroke-opacity="0.42" stroke-width="1.2"/>
 
-  <text x="256" y="79" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="44" letter-spacing="1" fill="#f3fff9">VEHICLE REPAIR</text>
-  <text x="256" y="133" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="53" letter-spacing="0.5" fill="url(#gold)">OVERHAUL ++</text>
-  <text x="256" y="163" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="15" letter-spacing="2.6" fill="#8ee9c8">PROJECT ZOMBOID  ·  BUILD 42</text>
+<!-- shadow -->
+<ellipse cx="256" cy="338" rx="180" ry="17" fill="#000" opacity="0.55" filter="url(#blur6)"/>
+<ellipse cx="256" cy="337" rx="120" ry="8" fill="#000" opacity="0.45" filter="url(#blur3)"/>
 
-  <!-- Ground shadow -->
-  <ellipse cx="256" cy="320" rx="172" ry="17" fill="#000000" opacity="0.45" filter="url(#soft)"/>
+<!-- car -->
+<g>
+  <!-- exhaust / rear detail -->
+  <rect x="58" y="304" width="28" height="9" rx="4" fill="#44575d"/>
 
-  <!-- Car body -->
-  <path d="M 78 291
-           C 80 273, 96 263, 125 259
-           L 163 223
-           C 175 212, 191 207, 216 207
-           L 286 207
-           C 317 207, 343 224, 369 250
-           L 416 258
-           C 439 262, 452 274, 450 291
-           L 445 309
-           C 443 318, 432 322, 416 322
-           L 108 322
-           C 90 322, 76 311, 78 291 Z"
-        fill="url(#car)" stroke="#b6ffd0" stroke-width="2.5" stroke-opacity="0.65"/>
+  <!-- body -->
+  <path d="M 73 293
+           C 75 274, 92 263, 121 259
+           L 157 224
+           C 170 212, 187 206, 212 206
+           L 288 206
+           C 319 206, 346 223, 374 251
+           L 418 258
+           C 443 262, 456 275, 454 293
+           L 448 311
+           C 446 320, 434 326, 417 326
+           L 102 326
+           C 84 326, 70 314, 73 293 Z"
+        fill="url(#car)" stroke="#ffe3ad" stroke-width="2.3" stroke-opacity="0.72"/>
+  <!-- lower body shade -->
+  <path d="M 75 297 C 108 309, 376 310, 451 296 L 448 311 C 446 320, 434 326, 417 326 L 102 326 C 84 326, 70 314, 73 293 Z"
+        fill="url(#carShade)" opacity="0.55"/>
+  <!-- roof highlight -->
+  <path d="M 172 223 C 190 213, 212 210, 244 210 L 290 210" fill="none" stroke="#fff2cf" stroke-width="4.2" stroke-linecap="round" opacity="0.66"/>
+  <!-- body crease -->
+  <path d="M 99 278 C 163 267, 269 266, 428 276" fill="none" stroke="#fff3cc" stroke-width="2.6" stroke-linecap="round" opacity="0.36"/>
+  <path d="M 103 302 C 170 311, 349 312, 429 302" fill="none" stroke="#6d2c19" stroke-width="2.2" stroke-linecap="round" opacity="0.42"/>
 
-  <!-- Roof highlight -->
-  <path d="M 180 224 C 196 214, 216 211, 244 211 L 286 211" fill="none" stroke="#e2ffec" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+  <!-- roof rack -->
+  <path d="M 193 200 H 310 M 204 200 V 206 M 299 200 V 206" fill="none" stroke="#8da5aa" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
 
-  <!-- Windows -->
-  <path d="M 181 253 L 203 226 C 209 219, 217 216, 231 216 L 259 216 L 259 253 Z" fill="url(#glass)" stroke="#9fffd0" stroke-width="1.5" stroke-opacity="0.45"/>
-  <path d="M 269 216 L 286 216 C 307 216, 326 226, 345 244 L 357 253 L 269 253 Z" fill="url(#glass)" stroke="#9fffd0" stroke-width="1.5" stroke-opacity="0.45"/>
-  <line x1="264" y1="216" x2="264" y2="255" stroke="#8fffc4" stroke-width="3" opacity="0.5"/>
+  <!-- windows -->
+  <path d="M 178 253 L 201 226 C 207 219, 216 216, 231 216 L 262 216 L 262 253 Z" fill="url(#glass)" stroke="#a9e4ef" stroke-width="1.5" stroke-opacity="0.48"/>
+  <path d="M 272 216 L 290 216 C 312 216, 333 226, 354 245 L 365 253 L 272 253 Z" fill="url(#glass)" stroke="#a9e4ef" stroke-width="1.5" stroke-opacity="0.48"/>
+  <line x1="267" y1="216" x2="267" y2="255" stroke="#f7b85c" stroke-width="3" opacity="0.55"/>
+  <!-- window reflection -->
+  <path d="M 190 246 L 211 222" stroke="#c8f2f6" stroke-width="2" opacity="0.35" stroke-linecap="round"/>
+  <path d="M 282 222 L 334 244" stroke="#c8f2f6" stroke-width="2" opacity="0.28" stroke-linecap="round"/>
 
-  <!-- Body crease and door hints -->
-  <path d="M 104 275 C 164 265, 261 264, 420 273" fill="none" stroke="#e0ffec" stroke-width="2.5" stroke-linecap="round" opacity="0.35"/>
-  <path d="M 262 257 L 260 305" fill="none" stroke="#0c6f67" stroke-width="2" opacity="0.5"/>
-  <rect x="276" y="266" width="24" height="6" rx="3" fill="#0b5754" opacity="0.65"/>
-  <rect x="146" y="267" width="22" height="6" rx="3" fill="#0b5754" opacity="0.55"/>
+  <!-- doors & handles -->
+  <path d="M 264 255 L 262 310" fill="none" stroke="#783320" stroke-width="2" opacity="0.5"/>
+  <path d="M 170 256 L 168 307" fill="none" stroke="#783320" stroke-width="1.8" opacity="0.4"/>
+  <rect x="278" y="268" width="25" height="6" rx="3" fill="#6c2e1d" opacity="0.75"/>
+  <rect x="145" y="268" width="22" height="6" rx="3" fill="#6c2e1d" opacity="0.68"/>
+  <!-- fuel cap -->
+  <circle cx="94" cy="284" r="5.5" fill="#743020" stroke="#ffd18a" stroke-width="1.2" opacity="0.9"/>
 
-  <!-- Headlight / taillight -->
-  <path d="M 428 270 L 444 275 C 447 276, 447 282, 444 283 L 428 283 Z" fill="#fff3b0"/>
-  <path d="M 80 278 L 95 274 L 95 286 L 81 289 Z" fill="#ff6b6b"/>
+  <!-- bumpers -->
+  <rect x="68" y="302" width="43" height="12" rx="5" fill="url(#chrome)" opacity="0.9"/>
+  <rect x="424" y="302" width="36" height="12" rx="5" fill="url(#chrome)" opacity="0.9"/>
 
-  <!-- Wheels -->
+  <!-- headlight / taillight -->
+  <path d="M 432 271 L 447 276 C 450 277, 450 283, 447 284 L 432 284 Z" fill="#fff0b2" stroke="#ffc356" stroke-width="1.2"/>
+  <path d="M 75 279 L 90 275 L 90 287 L 76 291 Z" fill="#ff6452" stroke="#ffb097" stroke-width="1"/>
+  <circle cx="447" cy="280" r="10" fill="#ffbf4f" opacity="0.28" filter="url(#blur3)"/>
+
+  <!-- wheels -->
   <g>
-    <circle cx="150" cy="311" r="35" fill="#0a1318" stroke="#9cb3bd" stroke-width="5"/>
-    <circle cx="150" cy="311" r="20" fill="#122830" stroke="#42e2a4" stroke-width="3"/>
-    <circle cx="150" cy="311" r="7" fill="#d7ffee"/>
-    <path d="M 150 291 L 150 331 M 130 311 L 170 311 M 136 297 L 164 325 M 164 297 L 136 325" stroke="#42e2a4" stroke-width="3" opacity="0.75"/>
+    <circle cx="150" cy="315" r="36" fill="#081015" stroke="#a9c0c4" stroke-width="5"/>
+    <circle cx="150" cy="315" r="25" fill="#10232b" stroke="#596f75" stroke-width="2"/>
+    <circle cx="150" cy="315" r="19" fill="none" stroke="#f0a23c" stroke-width="3"/>
+    <circle cx="150" cy="312" r="6.5" fill="#ffe8b5"/>
+    <path d="M 150 296 V 328 M 131 315 H 169 M 137 302 L 163 328 M 163 302 L 137 328" stroke="#f0a23c" stroke-width="3" opacity="0.78"/>
   </g>
   <g>
-    <circle cx="386" cy="311" r="35" fill="#0a1318" stroke="#9cb3bd" stroke-width="5"/>
-    <circle cx="386" cy="311" r="20" fill="#122830" stroke="#42e2a4" stroke-width="3"/>
-    <circle cx="386" cy="311" r="7" fill="#d7ffee"/>
-    <path d="M 386 291 L 386 331 M 366 311 L 406 311 M 372 297 L 400 325 M 400 297 L 372 325" stroke="#42e2a4" stroke-width="3" opacity="0.75"/>
+    <circle cx="388" cy="315" r="36" fill="#081015" stroke="#a9c0c4" stroke-width="5"/>
+    <circle cx="388" cy="315" r="25" fill="#10232b" stroke="#596f75" stroke-width="2"/>
+    <circle cx="388" cy="315" r="19" fill="none" stroke="#f0a23c" stroke-width="3"/>
+    <circle cx="388" cy="312" r="6.5" fill="#ffe8b5"/>
+    <path d="M 388 296 V 328 M 369 315 H 407 M 375 302 L 401 328 M 401 302 L 375 328" stroke="#f0a23c" stroke-width="3" opacity="0.78"/>
   </g>
+  <!-- wheel arches -->
+  <path d="M 108 318 C 118 277, 182 277, 192 320" fill="none" stroke="#7a331d" stroke-width="4.5" opacity="0.7"/>
+  <path d="M 346 320 C 356 277, 420 277, 430 318" fill="none" stroke="#7a331d" stroke-width="4.5" opacity="0.7"/>
+</g>
 
-  <!-- Sparkles / clean glints -->
-  <g fill="#fff3b0">
-    <path d="M 121 199 l 4 11 l 11 4 l -11 4 l -4 11 l -4 -11 l -11 -4 l 11 -4 z" opacity="0.95"/>
-    <path d="M 407 205 l 3 8 l 8 3 l -8 3 l -3 8 l -3 -8 l -8 -3 l 8 -3 z" opacity="0.8"/>
-    <path d="M 89 231 l 2 6 l 6 2 l -6 2 l -2 6 l -2 -6 l -6 -2 l 6 -2 z" opacity="0.65"/>
-  </g>
+<!-- sparkles and paint dots -->
+<g fill="#ffe18f">
+  <path d="M 118 200 l 4 10 l 10 4 l -10 4 l -4 10 l -4 -10 l -10 -4 l 10 -4 Z" opacity="0.95"/>
+  <path d="M 410 204 l 2.8 7.2 l 7.2 2.8 l -7.2 2.8 l -2.8 7.2 l -2.8 -7.2 l -7.2 -2.8 l 7.2 -2.8 Z" opacity="0.85"/>
+  <path d="M 82 226 l 1.9 5 l 5 1.9 l -5 1.9 l -1.9 5 l -1.9 -5 l -5 -1.9 l 5 -1.9 Z" opacity="0.7"/>
+</g>
+<g stroke="#ffe5b4" stroke-width="1.6" opacity="0.88">
+  <circle cx="393" cy="187" r="7" fill="#f0a23c"/>
+  <circle cx="379" cy="177" r="5" fill="#66d3df"/>
+  <circle cx="398" cy="172" r="4" fill="#f4f1e6"/>
+</g>
 
-  <!-- Feature pills -->
-  <g font-family="DejaVu Sans" text-anchor="middle">
-    <rect x="35" y="366" width="138" height="62" rx="15" fill="#0c2b2d" stroke="#7dff9e" stroke-opacity="0.75" stroke-width="2"/>
-    <text x="104" y="387" font-size="16" font-weight="bold" fill="#eafff1">REPAINT</text>
-    <text x="104" y="401" font-size="8.5" font-weight="bold" letter-spacing="0.3" fill="#8ee9c8">LIVE SKIN PREVIEW</text>
-    <text x="104" y="414" font-size="8.5" font-weight="bold" letter-spacing="0.3" fill="#8ee9c8">1 FULL PAINT BUCKET</text>
+<g>
+  <rect x="30" y="368" width="142" height="70" rx="13" fill="#07100f" fill-opacity="0.72" stroke="#f0a23c" stroke-opacity="0.78" stroke-width="1.7"/>
+  <rect x="38" y="376" width="3.2" height="54" rx="1.6" fill="#f0a23c" opacity="0.9"/>
+  <text x="104.0" y="391" text-anchor="middle" font-family="DejaVu Sans Condensed" font-weight="bold" font-size="15.5" letter-spacing="0.4" fill="#f4f0e3">REPAINT</text>
+  <text x="104.0" y="408" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="8.4" letter-spacing="0.35" fill="#f0a23c">LIVE SKIN PREVIEW</text>
+  <text x="104.0" y="422" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="8.4" letter-spacing="0.3" fill="#f0a23c">ONE FULL PAINT BUCKET</text>
+</g>
+<g>
+  <rect x="185" y="368" width="142" height="70" rx="13" fill="#07100f" fill-opacity="0.72" stroke="#66d3df" stroke-opacity="0.78" stroke-width="1.7"/>
+  <rect x="193" y="376" width="3.2" height="54" rx="1.6" fill="#66d3df" opacity="0.9"/>
+  <text x="259.0" y="391" text-anchor="middle" font-family="DejaVu Sans Condensed" font-weight="bold" font-size="15.5" letter-spacing="0.4" fill="#f4f0e3">DEEP CLEAN</text>
+  <text x="259.0" y="408" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="8.4" letter-spacing="0.35" fill="#66d3df">RUST · GRIME · BLOOD</text>
+  <text x="259.0" y="422" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="8.4" letter-spacing="0.3" fill="#66d3df">WATER + CLEANING TOOL</text>
+</g>
+<g>
+  <rect x="340" y="368" width="142" height="70" rx="13" fill="#07100f" fill-opacity="0.72" stroke="#f3c75b" stroke-opacity="0.78" stroke-width="1.7"/>
+  <rect x="348" y="376" width="3.2" height="54" rx="1.6" fill="#f3c75b" opacity="0.9"/>
+  <text x="414.0" y="391" text-anchor="middle" font-family="DejaVu Sans Condensed" font-weight="bold" font-size="13.2" letter-spacing="0.4" fill="#f4f0e3">ENGINE QUALITY</text>
+  <text x="414.0" y="408" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="7.4" letter-spacing="0.35" fill="#f3c75b">SEE AT MECHANICS 9</text>
+  <text x="414.0" y="422" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="7.4" letter-spacing="0.3" fill="#f3c75b">RESTORE AT MECHANICS 10</text>
+</g>
+<text x="256" y="471" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="10.5" letter-spacing="1.2" fill="#e7b774">VANILLA ITEMS ONLY  ·  SINGLEPLAYER &amp; MULTIPLAYER</text>
 
-    <rect x="187" y="366" width="138" height="62" rx="15" fill="#0c2b2d" stroke="#36d7ff" stroke-opacity="0.75" stroke-width="2"/>
-    <text x="256" y="387" font-size="16" font-weight="bold" fill="#eafff1">DEEP CLEAN</text>
-    <text x="256" y="401" font-size="8.5" font-weight="bold" letter-spacing="0.3" fill="#83e0f7">RUST · GRIME · BLOOD</text>
-    <text x="256" y="414" font-size="8.5" font-weight="bold" letter-spacing="0.3" fill="#83e0f7">WATER + CLEANING TOOL</text>
-
-    <rect x="339" y="366" width="138" height="62" rx="15" fill="#0c2b2d" stroke="#ffd166" stroke-opacity="0.8" stroke-width="2"/>
-    <text x="408" y="387" font-size="14.5" font-weight="bold" fill="#fff7dc">ENGINE QUALITY</text>
-    <text x="408" y="401" font-size="8.5" font-weight="bold" letter-spacing="0.3" fill="#ffdc87">SEE AT MECHANICS 9</text>
-    <text x="408" y="414" font-size="8.5" font-weight="bold" letter-spacing="0.3" fill="#ffdc87">RESTORE AT MECH 10</text>
-  </g>
-
-  <text x="256" y="464" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="12.5" letter-spacing="1.5" fill="#a6f5dc">VANILLA ITEMS ONLY  ·  SINGLEPLAYER &amp; MULTIPLAYER</text>
 </svg>
