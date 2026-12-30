@@ -51,7 +51,6 @@ Edit `42/media/lua/shared/VRO_Config.lua` to adjust paint uses required, water c
 ```text
 42/                     Mod source loaded by the game
 publish/preview.png     512x512 Workshop preview
-publish/preview.svg     Source artwork for the preview
 publish/workshop.txt    Workshop title, description, tags and visibility
 scripts/sync_workshop.sh  Rebuilds the local Workshop staging folder
 README.md
