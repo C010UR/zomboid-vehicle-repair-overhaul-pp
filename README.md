@@ -79,4 +79,4 @@ scripts/sync_workshop.sh  Rebuilds the local Workshop staging folder
 README.md
 ```
 
-Run `scripts/sync_workshop.sh` to rebuild `~/Zomboid/Workshop/VehicleRepairOverhaulPP`, then update the item from **Workshop** in the Project Zomboid main menu.
+Run `scripts/sync_workshop.sh` to rebuild `~/Zomboid/Workshop/VehicleRepairOverhaulPP`. If this computer is subscribed to the Workshop copy, the script also refreshes that installed copy because the game checks Workshop before `~/Zomboid/mods`; it does not upload anything. When ready to publish, update the item from **Workshop** in the Project Zomboid main menu.
