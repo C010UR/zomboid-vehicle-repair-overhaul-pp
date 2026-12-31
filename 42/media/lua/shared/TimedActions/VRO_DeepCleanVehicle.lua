@@ -13,8 +13,11 @@ function VRO_DeepCleanVehicle:isValid()
         return self.validResult
     end
     local valid = VRO.HasRustOrBlood(self.vehicle)
-        and VRO.HasCleaningTool(self.character)
-        and VRO.HasWater(self.character)
+    if valid then
+        -- One inventory pass checks both the cleaning tool and carried water.
+        local tool, water = VRO.GetCleanResources(self.character)
+        valid = tool ~= nil and water + 0.0001 >= VRO_Config.waterUnits
+    end
     self.validResult = valid
     self.validUntil = now > 0 and (now + 200) or nil
     return valid

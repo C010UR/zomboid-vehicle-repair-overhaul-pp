@@ -12,13 +12,28 @@ VRO.BLOOD_AREAS = {
     { id = "Right", area = "SeatFrontRight" },
 }
 
+local scratchList = nil
+local activeVisitor = nil
+
+local function visitItemCallback(item)
+    activeVisitor(item)
+    return false
+end
+
+-- Single-pass inventory visitor.  The visitor only reads values; the Java list
+-- and callback are reused to avoid allocations on every UI/tooltip/timed-action
+-- validation pass.  save/restore keeps nested visits safe.
 local function visitInventory(player, visitor)
     if not player or not visitor then return end
-    local list = ArrayList.new()
-    player:getInventory():getAllEvalRecurse(function(item)
-        visitor(item)
-        return false
-    end, list)
+    if not scratchList then
+        scratchList = ArrayList.new()
+    else
+        scratchList:clear()
+    end
+    local previous = activeVisitor
+    activeVisitor = visitor
+    player:getInventory():getAllEvalRecurse(visitItemCallback, scratchList)
+    activeVisitor = previous
 end
 
 function VRO.NowMs()

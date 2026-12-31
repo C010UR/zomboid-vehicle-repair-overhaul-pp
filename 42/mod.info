@@ -2,5 +2,5 @@ name=Vehicle Repair Overhaul ++
 id=VehicleRepairOverhaulPP
 author=Mikhail Buinouski
 versionMin=42.23.0
-modversion=1.1.0
+modversion=1.1.1
 description=Repaint vehicles with a live preview, deep-clean rust and blood, inspect and restore hidden Engine Quality, tighten Vehicle Repair Overhaul repair materials and add full KI5 repair coverage.
