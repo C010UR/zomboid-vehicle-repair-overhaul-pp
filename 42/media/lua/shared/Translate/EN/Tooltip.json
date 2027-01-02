@@ -5,6 +5,16 @@
     "Tooltip_VRO_CleanWaterFmt": "Water: %1 / %2",
     "Tooltip_VRO_CleanNeedToolFmt": "Cleaning tool (sponge, cloth, towel or brush): %1/1",
 
+    "Tooltip_VRO_RestoreDesc": "Restores every installed vehicle part to 100% condition.",
+    "Tooltip_VRO_RestoreNoDamage": "All installed parts are already at 100%.",
+    "Tooltip_VRO_RestoreDamagedCount": "Damaged installed parts: %1",
+    "Tooltip_VRO_RestoreSkillFmt": "%1: %2 / %3",
+    "Tooltip_VRO_RestoreToolFmt": "%1: %2/1",
+    "Tooltip_VRO_RestoreHaveNeedFmt": "%1: %2/%3",
+    "Tooltip_VRO_RestoreSheetFmt": "%1 (4 units) or %2 (1 unit): %3/%4 units",
+    "Tooltip_VRO_RestoreLeatherFmt": "%1 (1 unit) or %2 (2 units): %3/%4 units",
+    "Tooltip_VRO_RestoreWoodFmt": "%1 (2 units/use) or %2 (1 unit/use): %3/%4 units",
+
     "Tooltip_VRO_EngineCurrent": "Engine Quality: %1 / 100",
     "Tooltip_VRO_EngineMechanics": "Mechanics: %1 / %2",
     "Tooltip_VRO_EngineWrenchReq": "%1: %2/1",

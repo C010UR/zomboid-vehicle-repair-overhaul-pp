@@ -156,11 +156,13 @@ local function filterExisting(list, itemExists)
     return out
 end
 
+local SHEET_METAL_UNITS = 4
+
 local function metalFixers(recipe, name)
     if name == "Fix Car seat 3" then
         return {
             { item = "Base.SheetMetal", uses = 1, skills = { Mechanics = 1 } },
-            { item = "Base.SmallSheetMetal", uses = 2, skills = { Mechanics = 1 } },
+            { item = "Base.SmallSheetMetal", uses = SHEET_METAL_UNITS, skills = { Mechanics = 1 } },
         }
     end
     local sheet, small, skills = nil, nil, nil
@@ -176,21 +178,22 @@ local function metalFixers(recipe, name)
         end
     end
     if not skills and fixers[1] then skills = fixers[1].skills end
-    if sheet and not small then
+    if sheet then
+        -- 1 Base.SheetMetal = 4 Base.SmallSheetMetal in vanilla B42.
         small = {
             item = "Base.SmallSheetMetal",
-            uses = math.max(1, math.floor((tonumber(sheet.uses) or 1) * 2 + 0.5)),
+            uses = math.max(1, math.floor((tonumber(sheet.uses) or 1) * SHEET_METAL_UNITS + 0.5)),
             skills = luaCopy(sheet.skills or skills),
         }
-    elseif small and not sheet then
+    elseif small then
         sheet = {
             item = "Base.SheetMetal",
-            uses = math.max(1, math.floor((tonumber(small.uses) or 2) / 2 + 0.5)),
+            uses = math.max(1, math.ceil((tonumber(small.uses) or SHEET_METAL_UNITS) / SHEET_METAL_UNITS)),
             skills = luaCopy(small.skills or skills),
         }
-    elseif not sheet and not small then
+    else
         sheet = { item = "Base.SheetMetal", uses = 1, skills = luaCopy(skills) }
-        small = { item = "Base.SmallSheetMetal", uses = 2, skills = luaCopy(skills) }
+        small = { item = "Base.SmallSheetMetal", uses = SHEET_METAL_UNITS, skills = luaCopy(skills) }
     end
     return { sheet, small }
 end

@@ -1,12 +1,12 @@
 -- Vehicle Repair Overhaul ++
--- Timed scrub that asks the server to clear rust and blood on completion.
+-- Timed scrub that clears rust and blood on server-authoritative completion.
 
 require "TimedActions/ISBaseTimedAction"
 
 VRO_DeepCleanVehicle = ISBaseTimedAction:derive("VRO_DeepCleanVehicle")
 
 function VRO_DeepCleanVehicle:isValid()
-    if not self.vehicle or self.vehicle:getId() ~= self.vehicleId then return false end
+    if not self.vehicle then return false end
     if not VRO.IsPlayerNearVehicle(self.character, self.vehicle) then return false end
     local now = VRO.NowMs()
     if now > 0 and self.validUntil and now < self.validUntil then
@@ -14,7 +14,6 @@ function VRO_DeepCleanVehicle:isValid()
     end
     local valid = VRO.HasRustOrBlood(self.vehicle)
     if valid then
-        -- One inventory pass checks both the cleaning tool and carried water.
         local tool, water = VRO.GetCleanResources(self.character)
         valid = tool ~= nil and water + 0.0001 >= VRO_Config.waterUnits
     end
@@ -56,11 +55,9 @@ function VRO_DeepCleanVehicle:perform()
 end
 
 function VRO_DeepCleanVehicle:complete()
-    if not self.vehicleId then return false end
-    sendClientCommand(self.character, VRO_Config.module, "deepClean", {
-        vehicle = self.vehicleId,
-    })
-    return true
+    if isClient() then return true end
+    if not (VRO and VRO.Server and VRO.Server.executeDeepClean) then return false end
+    return VRO.Server.executeDeepClean(self.character, self.vehicle)
 end
 
 function VRO_DeepCleanVehicle:getDuration()
@@ -73,8 +70,8 @@ end
 function VRO_DeepCleanVehicle:new(character, vehicle)
     local o = ISBaseTimedAction.new(self, character)
     o.vehicle = vehicle
-    o.vehicleId = vehicle and vehicle:getId() or nil
     o.tool = VRO.GetCleaningTool and VRO.GetCleaningTool(character) or nil
+    o.jobType = getText("ContextMenu_VRO_DeepClean")
     o.maxTime = o:getDuration()
     o.stopOnWalk = true
     o.stopOnRun = true

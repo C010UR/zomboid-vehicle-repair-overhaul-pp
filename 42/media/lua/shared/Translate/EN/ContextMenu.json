@@ -1,5 +1,6 @@
 {
     "ContextMenu_VRO_Repaint": "Repaint Vehicle...",
     "ContextMenu_VRO_DeepClean": "Deep Clean & Derust Vehicle",
+    "ContextMenu_VRO_RestoreVehicle": "Restore Vehicle",
     "ContextMenu_VRO_RestoreEngineQuality": "Restore Engine Quality"
 }

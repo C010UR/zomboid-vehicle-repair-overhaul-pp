@@ -22,10 +22,8 @@ end
 
 local function getVehicleName(vehicle)
     if not vehicle then return "" end
-    if ISVehicleMenu and type(ISVehicleMenu.getVehicleDisplayName) == "function" then
-        local ok, name = pcall(ISVehicleMenu.getVehicleDisplayName, vehicle)
-        if ok and name and name ~= "" then return name end
-    end
+    local name = ISVehicleMenu.getVehicleDisplayName(vehicle)
+    if type(name) == "string" and name ~= "" then return name end
     local script = vehicle:getScript()
     if script then
         return script:getCarModelName() or script:getName() or ""
@@ -211,8 +209,9 @@ end
 
 function VRO_RepaintUI:onRequestResult(args)
     if self.closed then
-        if not args.ok and args.message then
-            VRO.Notify(self.character, args.message, true)
+        if not args.ok then
+            local msg = VRO.ResolveServerText(args)
+            if msg then VRO.Notify(self.character, msg, true) end
         end
         return
     end
@@ -226,7 +225,7 @@ function VRO_RepaintUI:onRequestResult(args)
             self.vehicle:setSkinIndex(self.previewIndex)
             self.vehicle:updateSkin()
         end
-        VRO.Notify(self.character, args.message or getText("IGUI_VRO_RepaintSuccess"), false)
+        VRO.Notify(self.character, VRO.ResolveServerText(args, "IGUI_VRO_RepaintSuccess"), false)
         self:close()
         return
     end
@@ -239,7 +238,7 @@ function VRO_RepaintUI:onRequestResult(args)
         self.vehicle:setSkinIndex(args.skin)
         self.vehicle:updateSkin()
     end
-    VRO.Notify(self.character, args.message or getText("IGUI_VRO_RepaintFailed"), true)
+    VRO.Notify(self.character, VRO.ResolveServerText(args, "IGUI_VRO_RepaintFailed"), true)
     self:updateLabels()
     self:updateControls()
 end
@@ -322,11 +321,17 @@ function VRO.RepaintUI.onServerResult(player, args)
     if not args then return end
     local ui = VRO.RepaintUI.active
     if not ui then
-        if not args.ok and args.message then VRO.Notify(player, args.message, true) end
+        if not args.ok then
+            local msg = VRO.ResolveServerText(args)
+            if msg then VRO.Notify(player, msg, true) end
+        end
         return
     end
     if args.requestId and args.requestId ~= ui.pendingRequestId then
-        if not args.ok and args.message then VRO.Notify(player, args.message, true) end
+        if not args.ok then
+            local msg = VRO.ResolveServerText(args)
+            if msg then VRO.Notify(player, msg, true) end
+        end
         return
     end
     ui:onRequestResult(args)

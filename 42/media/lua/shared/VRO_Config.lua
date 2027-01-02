@@ -20,6 +20,15 @@ VRO_Config = {
     -- Used so restoring quality leaves the stored loudness unchanged.
     engineLoudnessScale = 0.37037036,
 
-    -- Server-side reach check for all three features.
+    -- Restore Vehicle: restores every installed part to 100% condition.
+    restoreLevelMechanics = 10,
+    restoreLevelWelding = 8,
+    restoreLevelElectricity = 4,
+    restoreLevelTailoring = 4,
+    restoreActionTicks = 600,
+    sheetMetalUnits = 4,
+    restoreTirePiecesPerWheel = 4,
+
+    -- Server-side reach check for all features.
     interactDistance = 4.0,
 }
