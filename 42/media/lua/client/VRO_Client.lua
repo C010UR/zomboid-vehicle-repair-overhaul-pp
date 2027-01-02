@@ -235,6 +235,10 @@ function VRO.onRepaintMenu(playerObj, vehicle)
         VRO.Notify(playerObj, getText("IGUI_VRO_RepaintUnavailable"), true)
         return
     end
+    if not VRO.IsPlayerNearVehicle(playerObj, vehicle) then
+        VRO.Notify(playerObj, getText("IGUI_VRO_TooFar"), true)
+        return
+    end
     if not VRO.FindFullPaintBucket(playerObj) then
         VRO.Notify(playerObj, getText("IGUI_VRO_NeedPaint"), true)
         return
@@ -269,7 +273,7 @@ function VRO.onDeepCleanMenu(playerObj, vehicle)
     ISTimedActionQueue.add(VRO_DeepCleanVehicle:new(playerObj, vehicle))
 end
 
-local function addVehicleServiceOptions(playerObj, context, vehicle)
+local function addVehicleOutsideMenuOptions(playerObj, context, vehicle)
     if not playerObj or not context or not vehicle then return false end
     local wreck = VRO.IsWreck(vehicle)
     local added = false
@@ -303,21 +307,39 @@ local function addVehicleServiceOptions(playerObj, context, vehicle)
         added = true
     end
 
-    if not wreck then
-        local plan = VRO.GetRestorePlan(playerObj, vehicle)
-        local label = getText("ContextMenu_VRO_RestoreVehicle")
-        local option
-        if plan.canRestore then
-            option = context:addOption(label, playerObj, VRO.onRestoreVehicleMenu, vehicle)
-        else
-            option = context:addOption(label, nil, nil)
-            option.notAvailable = true
-        end
-        attachTooltip(option, label, buildRestoreTooltip(plan))
-        added = true
+    return added
+end
+
+local function addVehicleRadialOptions(playerObj, menu, vehicle)
+    if not playerObj or not menu or not vehicle then return end
+    if VRO.IsWreck(vehicle) then return end
+
+    if VRO.HasAlternateSkins(vehicle) and VRO.CanRepaintVehicle(vehicle) then
+        local paintTex = getTexture("Item_Paint_Blue") or getTexture("media/ui/vehicles/vehicle_repair.png")
+        menu:addSlice(getText("ContextMenu_VRO_Repaint"), paintTex, VRO.onRepaintMenu, playerObj, vehicle)
     end
 
-    return added
+    if VRO.HasRustOrBlood(vehicle) then
+        local cleanTex = getTexture("Item_Sponge") or getTexture("Item_WaterDrop")
+        menu:addSlice(getText("ContextMenu_VRO_DeepClean"), cleanTex, VRO.onDeepCleanMenu, playerObj, vehicle)
+    end
+end
+
+local function addMechanicsServiceOptions(playerObj, context, vehicle)
+    if not playerObj or not context or not vehicle then return false end
+    if VRO.IsWreck(vehicle) then return false end
+
+    local plan = VRO.GetRestorePlan(playerObj, vehicle)
+    local label = getText("ContextMenu_VRO_RestoreVehicle")
+    local option
+    if plan.canRestore then
+        option = context:addOption(label, playerObj, VRO.onRestoreVehicleMenu, vehicle)
+    else
+        option = context:addOption(label, nil, nil)
+        option.notAvailable = true
+    end
+    attachTooltip(option, label, buildRestoreTooltip(plan))
+    return true
 end
 
 -- ---------------------------------------------------------------------------
@@ -517,51 +539,21 @@ local function canOpenMechanicsMenu(self)
 end
 
 function VRO.InstallClientHooks()
-    if VRO._hooksInstalled then return end
-    if not ISVehicleMechanics then return end
-    VRO._hooksInstalled = true
+    if ISVehicleMechanics and not VRO._mechanicsHooksInstalled then
+        VRO._mechanicsHooksInstalled = true
 
-    GOOD = ISVehicleMechanics.ghs or "<GHC>"
-    BAD = ISVehicleMechanics.bhs or "<BHC>"
+        GOOD = ISVehicleMechanics.ghs or "<GHC>"
+        BAD = ISVehicleMechanics.bhs or "<BHC>"
 
-    local originalDoPartContextMenu = ISVehicleMechanics.doPartContextMenu
-    if type(originalDoPartContextMenu) == "function" then
-        ISVehicleMechanics.doPartContextMenu = function(self, part, x, y)
-            local result = originalDoPartContextMenu(self, part, x, y)
-            local playerObj = canOpenMechanicsMenu(self)
-            if playerObj and self.context then
-                local addedEngine = addEngineQualityMenu(self, part)
-                local addedServices = addVehicleServiceOptions(playerObj, self.context, self.vehicle)
-                if (addedEngine or addedServices) and self.context.numOptions > 1 then
-                    self.context:setVisible(true)
-                    if JoypadState.players[self.playerNum + 1] then
-                        self.context.mouseOver = 1
-                        self.context.origin = self
-                        JoypadState.players[self.playerNum + 1].focus = self.context
-                        updateJoypadFocus(JoypadState.players[self.playerNum + 1])
-                    end
-                end
-            end
-            return result
-        end
-    end
-
-    local originalOnRightMouseUp = ISVehicleMechanics.onRightMouseUp
-    if type(originalOnRightMouseUp) == "function" then
-        ISVehicleMechanics.onRightMouseUp = function(self, x, y)
-            local part = self:getMouseOverPart(self:getMouseX(), self:getMouseY())
-            local result = originalOnRightMouseUp(self, x, y)
-            -- When right-clicking a part, doPartContextMenu already added the options.
-            if not part then
+        local originalDoPartContextMenu = ISVehicleMechanics.doPartContextMenu
+        if type(originalDoPartContextMenu) == "function" then
+            ISVehicleMechanics.doPartContextMenu = function(self, part, x, y)
+                local result = originalDoPartContextMenu(self, part, x, y)
                 local playerObj = canOpenMechanicsMenu(self)
-                if playerObj and self.vehicle then
-                    if not self.context then
-                        self.context = ISContextMenu.get(self.playerNum, x + self:getAbsoluteX(), y + self:getAbsoluteY())
-                    end
-                    addVehicleServiceOptions(playerObj, self.context, self.vehicle)
-                    if self.context.numOptions == 1 then
-                        self.context:setVisible(false)
-                    else
+                if playerObj and self.context then
+                    local addedEngine = addEngineQualityMenu(self, part)
+                    local addedServices = addMechanicsServiceOptions(playerObj, self.context, self.vehicle)
+                    if (addedEngine or addedServices) and self.context.numOptions > 1 then
                         self.context:setVisible(true)
                         if JoypadState.players[self.playerNum + 1] then
                             self.context.mouseOver = 1
@@ -571,13 +563,76 @@ function VRO.InstallClientHooks()
                         end
                     end
                 end
+                return result
             end
-            return result
         end
+
+        local originalOnRightMouseUp = ISVehicleMechanics.onRightMouseUp
+        if type(originalOnRightMouseUp) == "function" then
+            ISVehicleMechanics.onRightMouseUp = function(self, x, y)
+                local part = self:getMouseOverPart(self:getMouseX(), self:getMouseY())
+                local result = originalOnRightMouseUp(self, x, y)
+                -- When right-clicking a part, doPartContextMenu already added the options.
+                if not part then
+                    local playerObj = canOpenMechanicsMenu(self)
+                    if playerObj and self.vehicle then
+                        if not self.context then
+                            self.context = ISContextMenu.get(self.playerNum, x + self:getAbsoluteX(), y + self:getAbsoluteY())
+                        end
+                        addMechanicsServiceOptions(playerObj, self.context, self.vehicle)
+                        if self.context.numOptions == 1 then
+                            self.context:setVisible(false)
+                        else
+                            self.context:setVisible(true)
+                            if JoypadState.players[self.playerNum + 1] then
+                                self.context.mouseOver = 1
+                                self.context.origin = self
+                                JoypadState.players[self.playerNum + 1].focus = self.context
+                                updateJoypadFocus(JoypadState.players[self.playerNum + 1])
+                            end
+                        end
+                    end
+                end
+                return result
+            end
+        end
+
+        vanillaRenderPartDetail = ISVehicleMechanics.renderPartDetail
+        ISVehicleMechanics.renderPartDetail = VRO.RenderPartDetail
     end
 
-    vanillaRenderPartDetail = ISVehicleMechanics.renderPartDetail
-    ISVehicleMechanics.renderPartDetail = VRO.RenderPartDetail
+    if ISVehicleMenu and not VRO._vehicleMenuHooksInstalled then
+        VRO._vehicleMenuHooksInstalled = true
+
+        local originalFillMenuOutside = ISVehicleMenu.FillMenuOutsideVehicle
+        if type(originalFillMenuOutside) == "function" then
+            ISVehicleMenu.FillMenuOutsideVehicle = function(player, context, vehicle, test)
+                local result = originalFillMenuOutside(player, context, vehicle, test)
+                if not test then
+                    local playerObj = getSpecificPlayer(player)
+                    if playerObj and context and vehicle then
+                        addVehicleOutsideMenuOptions(playerObj, context, vehicle)
+                    end
+                end
+                return result
+            end
+        end
+
+        local originalShowRadialMenuOutside = ISVehicleMenu.showRadialMenuOutside
+        if type(originalShowRadialMenuOutside) == "function" then
+            ISVehicleMenu.showRadialMenuOutside = function(playerObj)
+                originalShowRadialMenuOutside(playerObj)
+                if not playerObj or playerObj:getVehicle() then return end
+                local playerIndex = playerObj:getPlayerNum()
+                local menu = getPlayerRadialMenu(playerIndex)
+                if not menu or not menu:isReallyVisible() then return end
+                local vehicle = ISVehicleMenu.getVehicleToInteractWith(playerObj)
+                if vehicle then
+                    addVehicleRadialOptions(playerObj, menu, vehicle)
+                end
+            end
+        end
+    end
 end
 
 VRO.InstallClientHooks()

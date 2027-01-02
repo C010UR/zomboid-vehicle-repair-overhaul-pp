@@ -21,6 +21,8 @@ description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=27577
 description=[*]Works in singleplayer and multiplayer (install on both server and client).
 description=[/list]
 description=
+description=[b]Source code:[/b] [url=https://github.com/C010UR/zomboid-vehicle-repair-overhaul-pp]GitHub[/url]
+description=
 description=[hr][/hr]
 description=[h3]AI Disclosure[/h3]
 description=[b]Warning:[/b] This mod was written entirely by AI, with no human-written code.

@@ -172,7 +172,16 @@ end
 function VRO.IsPlayerNearVehicle(player, vehicle)
     if not player or not vehicle or not vehicle:getSquare() then return false end
     local dist = player:DistTo(vehicle:getX(), vehicle:getY())
-    return dist ~= nil and dist <= VRO_Config.interactDistance
+    if dist == nil then return false end
+    local radius = 0
+    local script = vehicle:getScript()
+    local extents = script and script:getExtents() or nil
+    if extents then
+        local ex = extents:x() or 0
+        local ez = extents:z() or 0
+        radius = math.sqrt(ex * ex + ez * ez) * 0.5
+    end
+    return dist <= radius + VRO_Config.interactDistance
 end
 
 -- ---------------------------------------------------------------------------

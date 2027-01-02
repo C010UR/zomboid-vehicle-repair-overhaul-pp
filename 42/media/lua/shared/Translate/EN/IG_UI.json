@@ -25,9 +25,9 @@
     "IGUI_VRO_QualityNoParts": "You need Spare Engine Parts to restore engine quality.",
     "IGUI_VRO_QualityRestored": "Engine quality restored to %1.",
 
-    "IGUI_VRO_RestoreNothing": "All installed parts are already at 100%.",
+    "IGUI_VRO_RestoreNothing": "All installed parts are already at 100%%.",
     "IGUI_VRO_RestoreNeedSkills": "You lack the skills required to restore this vehicle.",
     "IGUI_VRO_RestoreNeedTools": "You are missing required tools to restore this vehicle.",
     "IGUI_VRO_RestoreNeedMaterials": "You are missing required materials to restore this vehicle.",
-    "IGUI_VRO_RestoreSuccess": "Vehicle restored: all installed parts are at 100%."
+    "IGUI_VRO_RestoreSuccess": "Vehicle restored: all installed parts are at 100%%."
 }

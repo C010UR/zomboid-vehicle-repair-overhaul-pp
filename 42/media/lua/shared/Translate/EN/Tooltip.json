@@ -5,8 +5,8 @@
     "Tooltip_VRO_CleanWaterFmt": "Water: %1 / %2",
     "Tooltip_VRO_CleanNeedToolFmt": "Cleaning tool (sponge, cloth, towel or brush): %1/1",
 
-    "Tooltip_VRO_RestoreDesc": "Restores every installed vehicle part to 100% condition.",
-    "Tooltip_VRO_RestoreNoDamage": "All installed parts are already at 100%.",
+    "Tooltip_VRO_RestoreDesc": "Restores every installed vehicle part to 100%% condition.",
+    "Tooltip_VRO_RestoreNoDamage": "All installed parts are already at 100%%.",
     "Tooltip_VRO_RestoreDamagedCount": "Damaged installed parts: %1",
     "Tooltip_VRO_RestoreSkillFmt": "%1: %2 / %3",
     "Tooltip_VRO_RestoreToolFmt": "%1: %2/1",
