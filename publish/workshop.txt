@@ -17,11 +17,12 @@ description=[h3]Requirements[/h3]
 description=[list]
 description=[*]Project Zomboid Build 42.23+
 description=[*]The four vehicle services work standalone.
-description=[*][b]Vehicle Repair Overhaul[/b] (optional, load before this mod) — required for the stricter repair materials and KI5 repair list overhaul.
+description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2757712197][b]Vehicle Repair Overhaul[/b][/url] (optional, load before this mod) — required for the stricter repair materials and KI5 repair list overhaul.
 description=[*]Works in singleplayer and multiplayer (install on both server and client).
 description=[/list]
 description=
 description=[hr][/hr]
-description=[spoiler][b]Note:[/b] This mod was written entirely by AI, with no human-written code.[/spoiler]
+description=[h3]AI Disclosure[/h3]
+description=[b]Warning:[/b] This mod was written entirely by AI, with no human-written code.
 tags=Build 42;Multiplayer;Vehicles;QoL;KI5
 visibility=unlisted
